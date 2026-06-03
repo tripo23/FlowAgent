@@ -1,0 +1,369 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FAFAF7; --bg2: #F2F2ED; --card: #FFFFFF;
+  --border: #E4E4DE; --border2: #D0D0C9;
+  --ink: #0D0D10; --body: #5A5A62; --meta: #95959E;
+  --mint: #00A070; --coral: #D94848; --purple: #5A3BE0;
+  --sans: 'Manrope', sans-serif; --mono: 'JetBrains Mono', monospace;
+}
+body { background: var(--bg2); font-family: var(--sans); color: var(--ink); padding: 24px 16px 48px; }
+.deck-wrapper { max-width: 900px; margin: 0 auto; }
+
+.nav-bar {
+  display: flex; justify-content: flex-end; align-items: center;
+  gap: 2px; margin-bottom: 6px;
+}
+.nav-btn {
+  font-family: var(--mono); font-size: 0.58rem; font-weight: 600;
+  width: 24px; height: 24px; border-radius: 6px;
+  border: 1px solid var(--border2); background: var(--bg);
+  color: var(--meta); cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.nav-btn:hover { color: var(--ink); border-color: var(--ink); }
+.nav-btn.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+.nav-arr {
+  font-family: var(--mono); font-size: 0.62rem;
+  width: 24px; height: 24px; border-radius: 6px;
+  border: 1px solid var(--border2); background: var(--bg);
+  color: var(--meta); cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  margin-left: 4px;
+}
+.nav-arr:hover { color: var(--ink); border-color: var(--ink); }
+.nav-sep { width: 1px; height: 14px; background: var(--border2); margin: 0 4px; }
+
+.slide { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; animation: fadeIn 0.2s ease; }
+.slide.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.slide-inner { padding: 44px 56px; }
+.slide-footer { border-top: 1px solid var(--border); padding: 14px 56px; display: flex; justify-content: space-between; align-items: center; }
+.footer-text { font-family: var(--mono); font-size: 0.52rem; color: var(--meta); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.eyebrow { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+.slide-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 8px; }
+.slide-sub { font-size: 0.88rem; color: var(--body); line-height: 1.65; max-width: 580px; margin-bottom: 24px; }
+
+/* PORTADA */
+.cover-inner { padding: 80px 56px 56px; min-height: 400px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-eyebrow { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); display: flex; align-items: center; gap: 8px; }
+.cover-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+.cover-meta { font-family: var(--mono); font-size: 0.6rem; color: var(--meta); letter-spacing: 0.08em; text-transform: uppercase; text-align: right; line-height: 2; }
+.cover-middle { padding: 48px 0 0; }
+.cover-title { font-size: 4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink); margin-bottom: 16px; }
+.cover-title em { font-style: italic; color: var(--mint); font-weight: 700; }
+.cover-sub { font-size: 1rem; color: var(--body); font-weight: 500; line-height: 1.5; max-width: 420px; }
+.cover-bottom { border-top: 1px solid var(--border); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; }
+.cover-bottom-text { font-family: var(--mono); font-size: 0.52rem; color: var(--meta); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* S1 */
+.proceso-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.etapa { border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border); background: var(--card); }
+.etapa-num { font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--meta); margin-bottom: 4px; }
+.etapa-name { font-size: 0.76rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.etapa-hito { font-size: 0.66rem; color: var(--body); margin-top: 4px; font-style: italic; }
+.etapa.hl { background: var(--ink); border-color: var(--ink); }
+.etapa.hl .etapa-num { color: rgba(250,250,247,0.35); }
+.etapa.hl .etapa-name { color: #FAFAF7; }
+.etapa.hl .etapa-hito { color: #5DCAA5; }
+.problema-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 12px; }
+.problema-label { font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--meta); margin-bottom: 8px; }
+.problema-text { font-size: 0.85rem; color: var(--body); line-height: 1.65; }
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.res-card { border-radius: 12px; padding: 16px 20px; }
+.res-card.mint { background: #E6F7F2; border: 1px solid #b3e6d5; }
+.res-card.ink { background: var(--ink); }
+.res-card-label { font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+.res-card.mint .res-card-label { color: var(--mint); }
+.res-card.ink .res-card-label { color: rgba(250,250,247,0.35); }
+.res-card-text { font-size: 0.83rem; font-weight: 600; line-height: 1.5; }
+.res-card.mint .res-card-text { color: #0D5A3A; }
+.res-card.ink .res-card-text { color: #FAFAF7; }
+.res-card-text em { font-style: italic; }
+.res-card.mint .res-card-text em { color: var(--mint); }
+.res-card.ink .res-card-text em { color: #5DCAA5; }
+.kickoff-note { font-family: var(--mono); font-size: 0.6rem; color: var(--meta); text-align: right; letter-spacing: 0.04em; }
+
+/* S2 */
+.s2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cap-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.cap-icon { font-size: 0.68rem; font-family: var(--mono); font-weight: 600; color: var(--mint); letter-spacing: 0.1em; margin-bottom: 5px; }
+.cap-title { font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; line-height: 1.3; }
+.cap-desc { font-size: 0.72rem; color: var(--body); line-height: 1.6; }
+.hub-card { background: #EDEAFB; border: 1px solid #c4b8f5; border-radius: 12px; padding: 14px 16px; grid-column: 1 / -1; }
+.hub-card-label { font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; }
+.hub-folders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hub-folder { background: #f3f1fd; border: 1px solid #d4cdf7; border-radius: 8px; padding: 8px 10px; }
+.hub-folder-num { font-family: var(--mono); font-size: 0.54rem; color: var(--purple); font-weight: 600; margin-bottom: 2px; }
+.hub-folder-name { font-size: 0.68rem; font-weight: 700; color: #3a2aa0; line-height: 1.3; margin-bottom: 2px; }
+.hub-folder-desc { font-size: 0.62rem; color: #5a4ab0; line-height: 1.4; }
+.hub-extra { margin-top: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.hub-extra-label { font-family: var(--mono); font-size: 0.54rem; color: var(--purple); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.hub-pill { font-family: var(--mono); font-size: 0.58rem; padding: 3px 10px; border-radius: 999px; border: 1px solid #c4b8f5; color: #5A3BE0; background: white; }
+.arch-note { margin-top: 10px; background: var(--bg2); border-radius: 10px; padding: 10px 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.arch-note-label { font-family: var(--mono); font-size: 0.54rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--meta); flex-shrink: 0; }
+.agent-pill { font-family: var(--mono); font-size: 0.58rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border2); color: var(--body); background: var(--card); }
+
+/* S3 */
+.uso-list { display: flex; flex-direction: column; gap: 8px; }
+.uso-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px 18px; display: grid; grid-template-columns: 200px 1fr auto; align-items: start; gap: 16px; }
+.uso-name { font-size: 0.82rem; font-weight: 700; color: var(--ink); padding-top: 2px; line-height: 1.3; }
+.uso-quote { font-size: 0.75rem; color: var(--body); font-style: italic; line-height: 1.6; }
+.uso-quote::before { content: '"'; }
+.uso-quote::after { content: '"'; }
+.uso-pct { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; color: var(--meta); white-space: nowrap; padding-top: 2px; }
+
+/* S4 */
+.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 14px; }
+.metric-num { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+.metric-num.mint { color: var(--mint); }
+.metric-label { font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--meta); margin-bottom: 6px; }
+.metric-note { font-size: 0.68rem; color: var(--body); line-height: 1.5; }
+.insight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.insight-box { border-radius: 12px; padding: 14px 18px; font-size: 0.78rem; line-height: 1.6; }
+.insight-box.green { background: #E6F7F2; color: #0D5A3A; }
+.insight-box.neutral { background: var(--bg2); color: var(--body); }
+.insight-box strong { font-weight: 700; }
+
+/* S5 */
+.feedback-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fb-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.fb-card-label { font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+.fb-stat { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.fb-stat-num { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.fb-stat-label { font-size: 0.74rem; color: var(--body); line-height: 1.4; }
+.fb-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.fb-list li { font-size: 0.76rem; color: var(--body); padding: 10px 12px; border-radius: 8px; background: var(--bg2); line-height: 1.5; border-left: 3px solid var(--border2); }
+.fb-list li.hot { border-left-color: var(--coral); }
+.fb-list li.amber { border-left-color: #E09000; }
+.fb-tag { font-family: var(--mono); font-size: 0.54rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+.tag-coral { color: var(--coral); }
+.tag-amber { color: #C07800; }
+.fb-signal { margin-top: 12px; padding: 10px 12px; background: #FFF8E6; border-radius: 8px; border-left: 3px solid #E09000; font-size: 0.72rem; color: #7A5500; line-height: 1.5; }
+
+/* S6 */
+.rm-phases { display: flex; flex-direction: column; }
+.rm-phase { display: grid; grid-template-columns: 150px 1fr; border-top: 1px solid var(--border); }
+.rm-left { padding: 20px 18px 20px 0; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.rm-badge { font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; width: fit-content; }
+.now .rm-badge { background: #E6F7F2; color: var(--mint); }
+.next .rm-badge { background: #EDEAFB; color: var(--purple); }
+.later .rm-badge { background: #FAEBEB; color: var(--coral); }
+.rm-phase-name { font-size: 0.88rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.rm-right { padding: 20px 0 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+.rm-item { font-size: 0.76rem; color: var(--body); padding: 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; line-height: 1.5; }
+</style>
+
+<div class="deck-wrapper">
+  <div class="nav-bar">
+    <div class="nav-btn active" onclick="show(0)" title="Portada">P</div>
+    <div class="nav-sep"></div>
+    <div class="nav-btn" onclick="show(1)">1</div>
+    <div class="nav-btn" onclick="show(2)">2</div>
+    <div class="nav-btn" onclick="show(3)">3</div>
+    <div class="nav-btn" onclick="show(4)">4</div>
+    <div class="nav-btn" onclick="show(5)">5</div>
+    <div class="nav-btn" onclick="show(6)">6</div>
+    <div class="nav-sep"></div>
+    <div class="nav-arr" onclick="prev()">‹</div>
+    <div class="nav-arr" onclick="next()">›</div>
+  </div>
+
+  <!-- PORTADA -->
+  <div class="slide active">
+    <div class="cover-inner">
+      <div class="cover-top">
+        <div class="cover-eyebrow"><div class="cover-dot"></div>Flow · Prod Ops</div>
+        <div class="cover-meta">Junio 2026<br>Staff Presentation</div>
+      </div>
+      <div class="cover-middle">
+        <div class="cover-title">Flow<br><em>Agent</em></div>
+        <div class="cover-sub">Ecosistema de IA para el equipo de producto</div>
+      </div>
+      <div class="cover-bottom">
+        <div class="cover-bottom-text">Nicolás Tripodi · Prod Ops</div>
+        <div class="cover-bottom-text">Confidencial · Interno</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Flow Agent · Contexto</div>
+      <div class="slide-title">¿Qué problema<br>viene a resolver?</div>
+      <div class="slide-sub">El equipo tiene un proceso de trabajo de 4 etapas — cada una con su checklist, sus roles y sus responsabilidades. Atravesar bien la primera es crítico, pero no siempre era fácil.</div>
+      <div class="proceso-strip">
+        <div class="etapa hl"><div class="etapa-num">Etapa 01</div><div class="etapa-name">Entender y Definir</div><div class="etapa-hito">→ Problema definido</div></div>
+        <div class="etapa"><div class="etapa-num">Etapa 02</div><div class="etapa-name">Explorar y Diseñar</div><div class="etapa-hito">→ Solución diseñada</div></div>
+        <div class="etapa"><div class="etapa-num">Etapa 03</div><div class="etapa-name">Construir y Lanzar</div><div class="etapa-hito">→ Producto lanzado</div></div>
+        <div class="etapa"><div class="etapa-num">Etapa 04</div><div class="etapa-name">Medir y Detectar</div><div class="etapa-hito">→ Desafío detectado</div></div>
+      </div>
+      <div class="problema-box">
+        <div class="problema-label">El problema</div>
+        <div class="problema-text">Un PO sentado frente a una iniciativa nueva necesitaba recordar el proceso, encontrar la información correcta en el momento correcto, y validar que no se estaba saltando ningún paso. Sin acompañamiento, eso llevaba semanas o meses de iteraciones.</div>
+      </div>
+      <div class="res-grid">
+        <div class="res-card mint"><div class="res-card-label">El agente resuelve</div><div class="res-card-text">Lleva de la mano al PO por el proceso, valida el checklist en cada etapa, y lo nutre con la <em>información correcta en el momento correcto</em>.</div></div>
+        <div class="res-card ink"><div class="res-card-label">El resultado</div><div class="res-card-text">Un problema <em>bien definido y respaldado con documentación</em> — listo para el hand off a la siguiente etapa.</div></div>
+      </div>
+      <div class="kickoff-note">Esto fue el kick off. Desde entonces el agente fue creciendo e incorporando nuevas capacidades.</div>
+    </div>
+    <div class="slide-footer"><div class="footer-text">Flow · Prod Ops · Ecosistema de IA</div><div class="footer-text">01 / 06</div></div>
+  </div>
+
+  <!-- S2 -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Flow Agent · Capacidades</div>
+      <div class="slide-title">¿Qué puede<br>hacer?</div>
+      <div class="slide-sub">Un ecosistema de agentes en producción en Teams. Flow Agent orquesta — los demás ejecutan.</div>
+      <div class="s2-grid">
+        <div class="hub-card">
+          <div class="hub-card-label">Qué info tiene — Knowledge Hub en SharePoint</div>
+          <div class="hub-folders">
+            <div class="hub-folder"><div class="hub-folder-num">00–02</div><div class="hub-folder-name">Equipo, estrategia y frameworks</div><div class="hub-folder-desc">Roles, OKRs, Themes, roadmap Q2, proceso de trabajo</div></div>
+            <div class="hub-folder"><div class="hub-folder-num">03–04</div><div class="hub-folder-name">Comunicación y plantillas</div><div class="hub-folder-desc">Ejemplos reales, FPR, HU, release brief, brief de iniciativa</div></div>
+            <div class="hub-folder"><div class="hub-folder-num">05–06</div><div class="hub-folder-name">Histórico y KPIs</div><div class="hub-folder-desc">Releases anteriores, NPS, CES, MAU, MTTR, tableros</div></div>
+            <div class="hub-folder"><div class="hub-folder-num">07</div><div class="hub-folder-name">App Context</div><div class="hub-folder-desc">Comportamiento por plataforma: web, Android, iOS, ATV, Smart TV, Roku</div></div>
+          </div>
+          <div class="hub-extra">
+            <div class="hub-extra-label">También —</div>
+            <div class="hub-pill">Jira · proyecto FPR</div>
+            <div class="hub-pill">Confluence</div>
+            <div class="hub-pill">Research (índice UX)</div>
+          </div>
+        </div>
+        <div class="cap-card"><div class="cap-icon">— Proceso</div><div class="cap-title">Coaching del proceso de producto</div><div class="cap-desc">Acompaña las 4 etapas, valida checklists y genera artefactos en cada momento.</div></div>
+        <div class="cap-card"><div class="cap-icon">— Redacción</div><div class="cap-title">Briefs, HUs, releases y posts</div><div class="cap-desc">Documentos listos para usar en el tono y formato que el equipo ya conoce.</div></div>
+        <div class="cap-card"><div class="cap-icon">— Research</div><div class="cap-title">Agente de UX Research</div><div class="cap-desc">Resúmenes de estudios, insights y testimonios reales por stream.</div></div>
+        <div class="cap-card"><div class="cap-icon">— Perspectiva</div><div class="cap-title">Julia, protopersona conversacional</div><div class="cap-desc">Testear features o comparar opciones de diseño antes de ir a campo.</div></div>
+      </div>
+      <div class="arch-note">
+        <div class="arch-note-label">Agentes activos —</div>
+        <div class="agent-pill">Flow Agent (orquestador)</div>
+        <div class="agent-pill">UX Research</div>
+        <div class="agent-pill">Julia</div>
+        <div class="agent-pill">Jira Writer</div>
+        <div class="agent-pill">Slacker</div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="footer-text">Flow · Prod Ops · Ecosistema de IA</div><div class="footer-text">02 / 06</div></div>
+  </div>
+
+  <!-- S3 -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Flow Agent · Uso real</div>
+      <div class="slide-title">Para qué<br>lo usa el equipo</div>
+      <div class="slide-sub">Análisis de sesiones reales. Mayo 2026.</div>
+      <div class="uso-list">
+        <div class="uso-item"><div class="uso-name">Jira y backlog</div><div class="uso-quote">¿De qué se trata el FPR-1915? ¿A qué bloque debería pegarle esta iniciativa? Cambialo en Jira.</div><div class="uso-pct">25% sesiones</div></div>
+        <div class="uso-item"><div class="uso-name">KPIs y métricas</div><div class="uso-quote">¿Por qué subió el NPS de ATV con deco en mayo? Analizá estos verbatims.</div><div class="uso-pct">22% sesiones</div></div>
+        <div class="uso-item"><div class="uso-name">Armado de iniciativas e hipótesis</div><div class="uso-quote">Sesiones de 20 a 60 turnos. El agente como colaborador real del proceso de producto.</div><div class="uso-pct">13% sesiones</div></div>
+        <div class="uso-item"><div class="uso-name">Redacción y comunicación</div><div class="uso-quote">Posts de Slack, mails, comunicados. El caso de uso con menos fricción de todo el dataset.</div><div class="uso-pct">12% sesiones</div></div>
+        <div class="uso-item"><div class="uso-name">Consultas del día a día</div><div class="uso-quote">¿Qué es un DIP? ¿Cuáles son los temas del hackaton? ¿Cómo vienen las iniciativas de Q2?</div><div class="uso-pct">10% sesiones</div></div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="footer-text">Flow · Prod Ops · Ecosistema de IA</div><div class="footer-text">03 / 06</div></div>
+  </div>
+
+  <!-- S4 -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Flow Agent · Métricas</div>
+      <div class="slide-title">Señales<br>de adopción</div>
+      <div class="slide-sub">16 de abril — 3 de junio 2026. Mes y medio en producción.</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Sesiones totales</div><div class="metric-num">276</div><div class="metric-note">Excluyendo sesiones del administrador</div></div>
+        <div class="metric-card"><div class="metric-label">Usuarios activos / mes</div><div class="metric-num mint">~50</div><div class="metric-note">Abril y mayo consistentes</div></div>
+        <div class="metric-card"><div class="metric-label">Turnos por sesión</div><div class="metric-num">5</div><div class="metric-note">No son consultas únicas. Hay diálogo real.</div></div>
+        <div class="metric-card"><div class="metric-label">Calidad de respuestas</div><div class="metric-num mint">74.5%</div><div class="metric-note">Evaluado por Copilot Studio como completas y relevantes</div></div>
+      </div>
+      <div class="insight-row">
+        <div class="insight-box green"><strong>El uso sube cuando el equipo recibe contexto activo.</strong> En días de comunicación sobre el agente, el DAU sube de 7 a 23–24 personas. El agente funciona — pero no todos saben cuándo y para qué usarlo.</div>
+        <div class="insight-box neutral"><strong>Próximo paso:</strong> distribuir el instructivo de uso con ejemplos concretos por caso de uso, para que cada PO y PM sepa exactamente qué puede pedirle al agente.</div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="footer-text">Flow · Prod Ops · Ecosistema de IA</div><div class="footer-text">04 / 06</div></div>
+  </div>
+
+  <!-- S5 -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Flow Agent · Encuesta</div>
+      <div class="slide-title">El equipo<br>habló</div>
+      <div class="slide-sub">11 respuestas válidas. Junio 2026.</div>
+      <div class="feedback-grid">
+        <div class="fb-card">
+          <div class="fb-card-label" style="color: var(--mint);">Adopción declarada</div>
+          <div class="fb-stat"><div class="fb-stat-num" style="color: var(--mint);">10/11</div><div class="fb-stat-label">ya lo probaron o lo usan seguido</div></div>
+          <div class="fb-stat" style="margin-top: 12px;"><div class="fb-stat-num" style="color: var(--ink); font-size: 1.1rem;">7 personas</div><div class="fb-stat-label">lo usan para pensar iniciativas y redactar artefactos</div></div>
+        </div>
+        <div class="fb-card">
+          <div class="fb-card-label" style="color: var(--coral);">Lo que necesita el equipo</div>
+          <ul class="fb-list">
+            <li class="hot"><div class="fb-tag tag-coral">Gap real · Más pedido ×2</div>Conectar con tableros de BI / Looker para datos operativos en tiempo real — hoy no está disponible</li>
+            <li class="amber"><div class="fb-tag tag-amber">Ya existe · Hay que comunicarlo mejor</div>Consultar a Julia para comparar dos opciones de diseño desde la perspectiva del usuario — el agente ya puede hacer esto hoy</li>
+          </ul>
+          <div class="fb-signal">Señal clara: parte del trabajo que viene es comunicar mejor qué puede y qué no puede hacer el agente.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="footer-text">Flow · Prod Ops · Ecosistema de IA</div><div class="footer-text">05 / 06</div></div>
+  </div>
+
+  <!-- S6 -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow"><div class="eyebrow-dot"></div>Flow Agent · Roadmap</div>
+      <div class="slide-title">Qué<br>viene</div>
+      <div class="slide-sub">Tres horizontes. Sin fechas fijas — con outcomes claros.</div>
+      <div class="rm-phases">
+        <div class="rm-phase now">
+          <div class="rm-left"><div class="rm-badge">● Now</div><div class="rm-phase-name">El agente<br>se adopta</div></div>
+          <div class="rm-right">
+            <div class="rm-item">Onboarding activo: comunicar con ejemplos concretos qué puede y qué no puede hacer el agente</div>
+            <div class="rm-item">Jira completo: consultas por filtro JQL y análisis de avance de sprint</div>
+            <div class="rm-item">Primera línea de base de calidad con evaluaciones en producción</div>
+          </div>
+        </div>
+        <div class="rm-phase next">
+          <div class="rm-left"><div class="rm-badge">◑ Next</div><div class="rm-phase-name">El agente<br>conoce datos<br>y usuarios</div></div>
+          <div class="rm-right">
+            <div class="rm-item">Conexión con BI / Looker: datos operativos consultables en conversación</div>
+            <div class="rm-item">Miguel y Sofía: dos nuevas protopersonas para ampliar la perspectiva de usuario</div>
+            <div class="rm-item">Confluence integrado como fuente de conocimiento de proceso</div>
+          </div>
+        </div>
+        <div class="rm-phase later">
+          <div class="rm-left"><div class="rm-badge">○ Later</div><div class="rm-phase-name">El agente<br>es la memoria<br>del equipo</div></div>
+          <div class="rm-right">
+            <div class="rm-item">Agentes especializados por stream: Catálogo, Playback, Dispositivos, OyO</div>
+            <div class="rm-item">Evals sistemáticos por agente: cada mejora se valida antes de llegar a producción</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><div class="footer-text">Flow · Prod Ops · Ecosistema de IA</div><div class="footer-text">06 / 06</div></div>
+  </div>
+
+</div>
+<script>
+let cur = 0;
+const total = 7;
+function show(i) {
+  cur = i;
+  document.querySelectorAll('.slide').forEach((s,j) => s.classList.toggle('active', i===j));
+  document.querySelectorAll('.nav-btn').forEach((b,j) => b.classList.toggle('active', i===j));
+}
+function next() { show((cur + 1) % total); }
+function prev() { show((cur - 1 + total) % total); }
+</script>
